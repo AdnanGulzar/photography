@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Qais Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232B2520'/%3E%3Ctext x='50' y='66' font-size='50' text-anchor='middle' fill='%23D4B483' font-family='Georgia'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <div class="logo"><b>QAIS</b><small>Admin</small></div>
+    <p id="loginNote">Sign in to manage your website</p>
+    <form id="loginForm">
+      <div class="af"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+      <div class="af"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="lErr"></div>
+      <button class="abtn pri" type="submit" style="padding:12px">Sign in</button>
+      <a href="#" id="forgot" style="text-align:center;font-size:.85rem;color:var(--gold-3)">Forgot password?</a>
+      <a href="/" style="text-align:center;font-size:.85rem;color:var(--muted)">← Back to website</a>
+    </form>
+    <form id="resetForm" style="display:none;gap:14px;text-align:left">
+      <div class="af"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" required minlength="10"></div>
+      <div class="af"><label for="np2">Repeat new password</label><input id="np2" type="password" autocomplete="new-password" required></div>
+      <div class="err" id="rErr"></div>
+      <button class="abtn pri" type="submit" style="padding:12px">Save new password</button>
+    </form>
+  </div>
+</div>
+
+<div id="admin" aria-label="Admin panel">
+  <aside class="ad-side">
+    <a class="logo" href="/"><b>QAIS</b><small>Admin</small></a>
+    <button data-tab="enquiries" class="on">✉ Enquiries <span class="badge-n" id="enqCount" hidden></span></button>
+    <button data-tab="info">✎ Studio Info</button>
+    <button data-tab="images">▣ Main Photos</button>
+    <button data-tab="gallery">❖ Gallery</button>
+    <button data-tab="films">▶ Films</button>
+    <button data-tab="packages">✦ Packages</button>
+    <button data-tab="reviews">❝ Reviews</button>
+    <div class="grow"></div>
+    <button onclick="window.open('/','_blank')">↗ View website</button>
+    <button id="logout">⎋ Sign out</button>
+  </aside>
+  <main class="ad-main" id="adMain"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script src="/assets/db.js"></script>
+<script src="/assets/defaults.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

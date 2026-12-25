@@ -1,0 +1,12 @@
+{
+  "name": "qais-photography",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wedding & ceremony photography website for Qais Photography, Bhalwal — with a Supabase-powered admin panel.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-config.mjs",
+    "dev": "node scripts/build-config.mjs && npx --yes serve public -l 3000"
+  },
+  "engines": { "node": ">=18" }
+}
